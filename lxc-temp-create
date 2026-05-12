@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+CONTAINER_NAME="$1"
+lxc-create "$CONTAINER_NAME" -t download -- -d debian -r trixie -a amd64
+lxc-start "$CONTAINER_NAME"
+lxc-attach "$CONTAINER_NAME" -- mkdir ~
