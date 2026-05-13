@@ -1,0 +1,7 @@
+#!/bin/bash
+set -euo pipefail
+CONTAINER_NAME="$1"
+if lxc-info "$CONTAINER_NAME" >/dev/null 2>&1; then
+    lxc-temp-destroy "$CONTAINER_NAME"
+fi
+lxc-temp-create "$CONTAINER_NAME"
